@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blackjack Elite - Jogo | Casino UMa</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">Casino<span>UMa</span></span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html#home">Início</a>
+        <a href="index.html#games">Jogos</a>
+        <a href="index.html#promo">Promoções</a>
+        <a href="index.html#vip">Clube VIP</a>
+        <a href="index.html#footer">Suporte</a>
+      </nav>
+      <div class="header-actions">
+        <a href="auth.html" class="btn btn-outline">Entrar</a>
+        <a href="auth.html?tab=register" class="btn btn-primary">Registrar</a>
+        <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Blackjack Elite - Jogo Demo</h2>
+        <p>Objetivo: chegar o mais próximo de 21 sem ultrapassar. Saldo fictício.</p>
+      </div>
+
+      <div class="vip-grid">
+        <div class="vip-card">
+          <h3>Blackjack Elite (Demo)</h3>
+          <div id="bj-status" style="margin-bottom: 0.8rem; font-size: 0.9rem;">
+            Saldo: <strong id="bj-balance">R$ 1.000</strong> | Aposta: <strong id="bj-bet-label">R$ 50</strong>
+          </div>
+          <div style="margin-bottom: 0.8rem;">
+            <label style="font-size: 0.8rem; color: var(--muted);">Valor da aposta
+              <input id="bj-bet" type="number" min="10" max="500" value="50" step="10"
+                style="width: 100%; margin-top: 0.25rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: rgba(4,4,18,0.9); color: #fff; padding: 0.35rem 0.55rem; font-size: 0.8rem;" />
+            </label>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 0.8rem; font-size: 0.85rem;">
+            <div><strong>Você</strong><div id="bj-player-cards" style="min-height: 2rem; margin-top: 0.25rem;"></div><div id="bj-player-total" style="margin-top: 0.2rem; color: var(--muted);"></div></div>
+            <div><strong>Dealer</strong><div id="bj-dealer-cards" style="min-height: 2rem; margin-top: 0.25rem;"></div><div id="bj-dealer-total" style="margin-top: 0.2rem; color: var(--muted);"></div></div>
+          </div>
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.6rem;">
+            <button class="btn btn-primary" id="bj-deal" style="flex: 1;">Distribuir</button>
+            <button class="btn btn-ghost" id="bj-hit" style="flex: 1;" disabled>Pedir carta</button>
+            <button class="btn btn-outline" id="bj-stand" style="flex: 1;" disabled>Parar</button>
+          </div>
+          <p id="bj-message" style="margin-top: 0.2rem; font-size: 0.85rem; color: var(--muted);"></p>
+          <a href="blackjack-elite.html" class="btn btn-ghost full" style="margin-top: 0.6rem;">Voltar à página informativa</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo footer-logo"><span class="logo-icon">🎓</span><span class="logo-text">Casino<span>UMa</span></span></div>
+        <p class="footer-text">Projeto fictício da Universidade da Madeira. Jogue com responsabilidade.</p>
+      </div>
+      <div class="footer-column"><h4>Institucional</h4><a href="#">Sobre Nós</a><a href="#">Licenças</a><a href="#">Política de Privacidade</a><a href="#">Termos de Uso</a></div>
+      <div class="footer-column"><h4>Ajuda</h4><a href="#">Central de Suporte</a><a href="#">Perguntas Frequentes</a><a href="#">Contato</a><a href="#">Jogo Responsável</a></div>
+      <div class="footer-column"><h4>Formas de Pagamento</h4><div class="payments"><span>💳</span><span>🏦</span><span>💸</span><span>₿</span></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Casino UMa — Universidade da Madeira. Projeto académico fictício.</span></div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const balanceEl = document.getElementById("bj-balance");
+      const betInput = document.getElementById("bj-bet");
+      const betLabel = document.getElementById("bj-bet-label");
+      const playerCardsEl = document.getElementById("bj-player-cards");
+      const dealerCardsEl = document.getElementById("bj-dealer-cards");
+      const playerTotalEl = document.getElementById("bj-player-total");
+      const dealerTotalEl = document.getElementById("bj-dealer-total");
+      const dealBtn = document.getElementById("bj-deal");
+      const hitBtn = document.getElementById("bj-hit");
+      const standBtn = document.getElementById("bj-stand");
+      const msgEl = document.getElementById("bj-message");
+      if (!balanceEl || !betInput || !playerCardsEl || !dealerCardsEl || !dealBtn || !hitBtn || !standBtn || !msgEl) return;
+
+      let balance = 1000, inRound = false;
+      let playerHand = [], dealerHand = [], hiddenDealerCard = null;
+      const ranks = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+      const suits = ["♠","♥","♦","♣"];
+
+      function formatBRL(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }); }
+      function randomCard() { return { rank: ranks[Math.floor(Math.random()*13)], suit: suits[Math.floor(Math.random()*4)] }; }
+      function cardValue(r) { if (r === "A") return 11; if (["K","Q","J"].includes(r)) return 10; return Number(r); }
+      function handTotal(h) { let t = 0, a = 0; h.forEach(c => { t += cardValue(c.rank); if (c.rank === "A") a++; }); while (t > 21 && a > 0) { t -= 10; a--; } return t; }
+
+      function updateUI() { balanceEl.textContent = formatBRL(balance); betLabel.textContent = formatBRL(Number(betInput.value) || 0); }
+      function renderHands(show) {
+        playerCardsEl.textContent = playerHand.map(c => c.rank + c.suit).join(" ");
+        playerTotalEl.textContent = "Total: " + handTotal(playerHand);
+        if (!show && hiddenDealerCard) { dealerCardsEl.textContent = "?? " + dealerHand.slice(1).map(c => c.rank + c.suit).join(" "); dealerTotalEl.textContent = "Total: ??"; }
+        else { dealerCardsEl.textContent = dealerHand.map(c => c.rank + c.suit).join(" "); dealerTotalEl.textContent = "Total: " + handTotal(dealerHand); }
+      }
+
+      betInput.addEventListener("input", () => { if (Number(betInput.value) < 10) betInput.value = "10"; if (Number(betInput.value) > 500) betInput.value = "500"; updateUI(); });
+
+      dealBtn.addEventListener("click", () => {
+        if (inRound) return;
+        const bet = Number(betInput.value);
+        if (!bet || bet <= 0) { msgEl.textContent = "Defina um valor de aposta válido (mínimo R$ 10)."; return; }
+        if (bet > balance) { msgEl.textContent = "Saldo insuficiente."; return; }
+        balance -= bet; updateUI();
+        playerHand = []; dealerHand = []; hiddenDealerCard = null;
+        playerHand.push(randomCard()); hiddenDealerCard = randomCard(); dealerHand.push(hiddenDealerCard); dealerHand.push(randomCard()); playerHand.push(randomCard());
+        inRound = true; dealBtn.disabled = true; hitBtn.disabled = false; standBtn.disabled = false;
+        msgEl.textContent = "Sua vez: peça carta ou pare.";
+        renderHands(false);
+        if (handTotal(playerHand) === 21) standBtn.click();
+      });
+
+      hitBtn.addEventListener("click", () => {
+        if (!inRound) return;
+        playerHand.push(randomCard()); renderHands(false);
+        if (handTotal(playerHand) > 21) {
+          inRound = false; dealBtn.disabled = false; hitBtn.disabled = true; standBtn.disabled = true;
+          renderHands(true); msgEl.textContent = "Você estourou! Aposta perdida.";
+        }
+      });
+
+      standBtn.addEventListener("click", () => {
+        if (!inRound) return;
+        renderHands(true);
+        while (handTotal(dealerHand) < 17) { dealerHand.push(randomCard()); renderHands(true); }
+        const pt = handTotal(playerHand), dt = handTotal(dealerHand), bet = Number(betInput.value);
+        if (dt > 21 || pt > dt) { balance += bet * 2; msgEl.textContent = "Você venceu! Ganhou " + formatBRL(bet) + "."; }
+        else if (pt === dt) { balance += bet; msgEl.textContent = "Empate! Aposta devolvida."; }
+        else msgEl.textContent = "Dealer venceu. Aposta perdida.";
+        updateUI(); inRound = false; dealBtn.disabled = false; hitBtn.disabled = true; standBtn.disabled = true;
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

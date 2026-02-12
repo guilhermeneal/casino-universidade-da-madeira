@@ -1,0 +1,355 @@
+/* Roleta Profissional - Casino UMa */
+
+.roleta-page {
+  background: linear-gradient(180deg, #0a1628 0%, #020711 50%, #050810 100%);
+}
+
+.roleta-main {
+  padding: 2rem 1rem 4rem;
+}
+
+.roleta-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.roleta-hud {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.roleta-balance,
+.roleta-bet-display {
+  background: rgba(0, 180, 216, 0.15);
+  border: 1px solid rgba(0, 180, 216, 0.3);
+  border-radius: 14px;
+  padding: 0.8rem 1.5rem;
+  text-align: center;
+}
+
+.roleta-balance span,
+.roleta-bet-display span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.roleta-balance strong,
+.roleta-bet-display strong {
+  font-size: 1.3rem;
+  color: var(--accent);
+}
+
+.roleta-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+  .roleta-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.roleta-table {
+  background: linear-gradient(145deg, #0d2744 0%, #061220 100%);
+  border-radius: 20px;
+  padding: 1.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.roleta-numbers {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 4px;
+  margin-bottom: 0.8rem;
+}
+
+.roleta-num {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.roleta-num:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.roleta-num.red {
+  background: linear-gradient(145deg, #c41e3a, #8b0000);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.roleta-num.black {
+  background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.roleta-num.green {
+  background: linear-gradient(145deg, #0d5c2e, #0a3d1f);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.roleta-externals {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.roleta-external {
+  flex: 1;
+  min-width: 80px;
+  padding: 0.6rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.roleta-external:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(0, 180, 216, 0.4);
+}
+
+.roleta-external[data-bet="red"] {
+  background: linear-gradient(145deg, #c41e3a, #8b0000);
+  color: #fff;
+}
+
+.roleta-external[data-bet="black"] {
+  background: linear-gradient(145deg, #1a1a2e, #0a0a12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.roleta-external.roleta-1-18,
+.roleta-external.roleta-19-36 {
+  background: rgba(0, 180, 216, 0.2);
+  color: var(--accent);
+  border: 1px solid rgba(0, 180, 216, 0.4);
+}
+
+.roleta-wheel-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.roleta-wheel-outer {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+
+.roleta-wheel-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0a1628;
+  border: 8px solid #2d5a7b;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 60px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roleta-wheel-pro {
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  position: relative;
+  transition: transform 0.1s linear;
+}
+
+.roleta-wheel-pro {
+  background: conic-gradient(
+    from 0deg,
+    #0d5c2e 0deg 9.73deg,
+    #c41e3a 9.73deg 19.46deg, #1a1a2e 19.46deg 29.19deg,
+    #c41e3a 29.19deg 38.92deg, #1a1a2e 38.92deg 48.65deg,
+    #c41e3a 48.65deg 58.38deg, #1a1a2e 58.38deg 68.11deg,
+    #c41e3a 68.11deg 77.84deg, #1a1a2e 77.84deg 87.57deg,
+    #c41e3a 87.57deg 97.3deg, #1a1a2e 97.3deg 107.03deg,
+    #c41e3a 107.03deg 116.76deg, #1a1a2e 116.76deg 126.49deg,
+    #c41e3a 126.49deg 136.22deg, #1a1a2e 136.22deg 145.95deg,
+    #c41e3a 145.95deg 155.68deg, #1a1a2e 155.68deg 165.41deg,
+    #c41e3a 165.41deg 175.14deg, #1a1a2e 175.14deg 184.86deg,
+    #c41e3a 184.86deg 194.59deg, #1a1a2e 194.59deg 204.32deg,
+    #c41e3a 204.32deg 214.05deg, #1a1a2e 214.05deg 223.78deg,
+    #c41e3a 223.78deg 233.51deg, #1a1a2e 233.51deg 243.24deg,
+    #c41e3a 243.24deg 252.97deg, #1a1a2e 252.97deg 262.7deg,
+    #c41e3a 262.7deg 272.43deg, #1a1a2e 272.43deg 282.16deg,
+    #c41e3a 282.16deg 291.89deg, #1a1a2e 291.89deg 301.62deg,
+    #c41e3a 301.62deg 311.35deg, #1a1a2e 311.35deg 321.08deg,
+    #c41e3a 321.08deg 330.81deg, #1a1a2e 330.81deg 340.54deg,
+    #c41e3a 340.54deg 350.27deg, #1a1a2e 350.27deg 360deg
+  );
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+}
+
+.roleta-wheel-pro .segment {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 45%;
+  height: 20px;
+  margin-top: -10px;
+  transform-origin: left center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+.roleta-ball {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle at 30% 30%, #fff, #e0e0e0);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.roleta-pointer-pro {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 24px solid #ffd166;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+  z-index: 20;
+}
+
+.roleta-wheel-pro.spinning {
+  transition: none;
+}
+
+.roleta-last-result {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.roleta-last-result strong {
+  color: var(--accent-3);
+  margin-left: 0.5rem;
+}
+
+.roleta-controls {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(6, 8, 25, 0.8);
+  border-radius: 18px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.roleta-control-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.roleta-control-row label {
+  flex: 1;
+  min-width: 120px;
+}
+
+.roleta-control-row span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.roleta-control-row input {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(4, 4, 18, 0.9);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.roleta-bet-types {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.roleta-bet-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.roleta-bet-btn:hover {
+  background: rgba(0, 180, 216, 0.2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.roleta-bet-btn.active {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: #1b122a;
+}
+
+.btn-spin {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.roleta-message {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0;
+}

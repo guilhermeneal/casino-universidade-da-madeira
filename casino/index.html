@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casino UMa - Universidade da Madeira</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">Casino<span>UMa</span></span>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <a href="#home">Início</a>
+        <a href="#games">Jogos</a>
+        <a href="#promo">Promoções</a>
+        <a href="#vip">Clube VIP</a>
+        <a href="#footer">Suporte</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="auth.html" class="btn btn-outline">Entrar</a>
+        <a href="auth.html?tab=register" class="btn btn-primary">Registrar</a>
+        <button class="menu-toggle" id="menuToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1>Casino da<br><span>Universidade da Madeira</span></h1>
+        <p>
+          Um ambiente académico gamificado para explorar roleta, blackjack, slots e game shows —
+          ideal para projetos, portfolio e aprendizagem de Frontend.
+        </p>
+        <div class="hero-actions">
+          <a href="auth.html?tab=register" class="btn btn-primary">Começar Agora</a>
+          <a href="#games" class="btn btn-ghost">Explorar Jogos</a>
+        </div>
+        <div class="hero-info">
+          <div>
+            <strong>+20</strong>
+            <span>Mini jogos didáticos</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Focado em estudo</span>
+          </div>
+          <div>
+            <strong>2026</strong>
+            <span>Projeto UMa Casino</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-header">
+          Jackpot Académico
+        </div>
+        <div class="jackpot-value" id="jackpotValue">R$ 1.256.430</div>
+        <div class="card-body">
+          <p>Estudantes online agora:</p>
+          <div class="online-users" id="onlineUsers">3.842</div>
+          <p class="small">
+            Valores atualizados em tempo real para maior transparência.
+          </p>
+          <button class="btn btn-secondary">Ver Jogos com Jackpot</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games -->
+  <section class="section" id="games">
+    <div class="container">
+      <div class="section-header">
+        <h2>Principais Jogos</h2>
+        <p>Uma seleção premium com os títulos mais populares do mercado.</p>
+      </div>
+
+      <div class="games-grid">
+        <article class="game-card">
+          <div class="game-tag">Slots</div>
+          <div class="game-image gradient-1">
+            <span>🎰</span>
+          </div>
+          <h3>Star Fortune</h3>
+          <p>Slots de alta volatilidade com rodadas grátis e multiplicadores.</p>
+          <div class="game-footer">
+            <span>RTP 97,2%</span>
+            <a class="link-btn" href="star-fortune.html">Jogar Agora</a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-tag">Roleta</div>
+          <div class="game-image gradient-2">
+            <span>🎡</span>
+          </div>
+          <h3>Roleta Europeia</h3>
+          <p>Clássico absoluto com interface elegante e dealers ao vivo.</p>
+          <div class="game-footer">
+            <span>Apostas de R$ 1 a R$ 10.000</span>
+            <a class="link-btn" href="roleta-europeia.html">Jogar Agora</a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-tag">Cartas</div>
+          <div class="game-image gradient-3">
+            <span>🃏</span>
+          </div>
+          <h3>Blackjack Elite</h3>
+          <p>Estratégia e emoção com múltiplas mesas e limites.</p>
+          <div class="game-footer">
+            <span>Modo VIP disponível</span>
+            <a class="link-btn" href="blackjack-elite.html">Jogar Agora</a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-tag">Ao Vivo</div>
+          <div class="game-image gradient-4">
+            <span>📡</span>
+          </div>
+          <h3>Game Shows</h3>
+          <p>Programas ao vivo interativos com prêmios em tempo real.</p>
+          <div class="game-footer">
+            <span>Transmissão Full HD</span>
+            <a class="link-btn" href="game-shows.html">Jogar Agora</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promoções -->
+  <section class="section section-dark" id="promo">
+    <div class="container">
+      <div class="section-header">
+        <h2>Bônus & Promoções</h2>
+        <p>Ofertas exclusivas para maximizar o seu saldo.</p>
+      </div>
+
+      <div class="promo-tabs">
+        <button class="promo-tab active" data-promo-tab="bonus">Bônus</button>
+        <button class="promo-tab" data-promo-tab="codigos">Códigos Promocionais</button>
+      </div>
+
+      <!-- Tab: Bônus -->
+      <div class="promo-panel active" id="promo-panel-bonus">
+      <div class="promo-grid">
+        <div class="promo-card">
+          <h3>Bônus de Boas-vindas 300%</h3>
+          <p>Deposite a partir de R$ 50 e receba até R$ 3.000 em bônus.</p>
+          <ul>
+            <li>Rollover transparente, sem letras miúdas</li>
+            <li>Válido para todos os jogos de slots</li>
+            <li>Créditos liberados automaticamente</li>
+          </ul>
+          <button class="btn btn-primary">Ativar Bônus</button>
+        </div>
+
+        <div class="promo-card">
+          <h3>Cashback Semanal</h3>
+          <p>Receba até 15% de volta das suas apostas perdidas.</p>
+          <ul>
+            <li>Cálculo automático todo domingo</li>
+            <li>Sem limite máximo de retorno</li>
+            <li>Disponível para todos os níveis</li>
+          </ul>
+          <button class="btn btn-secondary">Conhecer Regras</button>
+        </div>
+
+        <div class="promo-card">
+          <h3>Programa de Indicação</h3>
+          <p>Convide amigos e ganhe bônus por cada registro válido.</p>
+          <ul>
+            <li>Link exclusivo e painel de acompanhamento</li>
+            <li>Pagamentos em bônus ou dinheiro</li>
+            <li>Bônus cumulativo sem limite de amigos</li>
+          </ul>
+          <button class="btn btn-outline">Gerar Meu Link</button>
+        </div>
+      </div>
+      </div>
+
+      <!-- Tab: Códigos Promocionais -->
+      <div class="promo-panel" id="promo-panel-codigos">
+        <div class="codigos-wrapper">
+          <div class="codigo-apply">
+            <h3>Resgatar Código</h3>
+            <p>Digite o seu código promocional abaixo para receber bônus ou free spins.</p>
+            <form class="codigo-form" id="codigoForm">
+              <input type="text" id="codigoInput" placeholder="Ex: BEMVINDO50" required />
+              <button type="submit" class="btn btn-primary">Aplicar Código</button>
+            </form>
+            <p id="codigoMessage" class="codigo-message"></p>
+          </div>
+          <div class="codigos-disponiveis">
+            <h3>Códigos Disponíveis</h3>
+            <ul class="codigos-lista">
+              <li><code>BEMVINDO50</code> — R$ 50 de bônus no primeiro depósito</li>
+              <li><code>FREESPIN20</code> — 20 rodadas grátis em slots selecionados</li>
+              <li><code>CASHBACK10</code> — 10% de cashback extra na próxima semana</li>
+              <li><code>VIPVIP25</code> — R$ 25 para membros do Clube VIP</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP -->
+  <section class="section" id="vip">
+    <div class="container vip-grid">
+      <div>
+        <h2>Clube VIP UMa</h2>
+        <p>
+          Um programa desenhado para jogadores que buscam experiências
+          exclusivas, atendimento prioritário e recompensas personalizadas.
+        </p>
+        <ul class="vip-list">
+          <li>Gerente de conta dedicado 24/7</li>
+          <li>Saques processados em minutos</li>
+          <li>Convites para eventos e torneios fechados</li>
+          <li>Limites personalizados e promoções sob medida</li>
+        </ul>
+        <button class="btn btn-primary">Quero Ser VIP</button>
+      </div>
+      <div class="vip-card">
+        <h3>Níveis do Clube</h3>
+        <div class="vip-level">
+          <span class="badge badge-bronze">Bronze</span>
+          <span>Até 5% de cashback</span>
+        </div>
+        <div class="vip-level">
+          <span class="badge badge-silver">Prata</span>
+          <span>Até 10% de cashback</span>
+        </div>
+        <div class="vip-level">
+          <span class="badge badge-gold">Ouro</span>
+          <span>Até 15% de cashback + gerente dedicado</span>
+        </div>
+        <div class="vip-level">
+          <span class="badge badge-royal">Royal</span>
+          <span>Benefícios personalizados e limites exclusivos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos / Confiança -->
+  <section class="section section-dark">
+    <div class="container trust-grid">
+      <div>
+        <h2>Segurança & Confiança</h2>
+        <p>
+          Utilizamos criptografia de nível bancário e seguimos rigorosos
+          padrões internacionais de compliance para garantir que seus dados
+          e transações estejam sempre protegidos.
+        </p>
+        <div class="trust-badges">
+          <span>🔒 SSL 256-bit</span>
+          <span>✅ Verificado</span>
+          <span>🛡️ Anti-Fraude</span>
+        </div>
+      </div>
+      <div class="testimonials">
+        <article class="testimonial">
+          <p>"Interface muito intuitiva, saques rápidos e promoções constantes. Me sinto seguro em jogar aqui."</p>
+          <span>- Marcos, São Paulo</span>
+        </article>
+        <article class="testimonial">
+          <p>"Atendimento VIP realmente diferenciado, resolvem tudo em poucos minutos pelo chat."</p>
+          <span>- Carla, Rio de Janeiro</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo footer-logo">
+          <span class="logo-icon">🎓</span>
+          <span class="logo-text">Casino<span>UMa</span></span>
+        </div>
+        <p class="footer-text">
+          Projeto fictício da Universidade da Madeira. Jogue com responsabilidade.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Institucional</h4>
+        <a href="#">Sobre Nós</a>
+        <a href="#">Licenças</a>
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Ajuda</h4>
+        <a href="#">Central de Suporte</a>
+        <a href="#">Perguntas Frequentes</a>
+        <a href="#">Contato</a>
+        <a href="#">Jogo Responsável</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Parceiros Académicos</h4>
+        <div class="payments">
+          <span>💻</span>
+          <span>📚</span>
+          <span>🧪</span>
+          <span>🌊</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Casino UMa — Universidade da Madeira. Projeto académico fictício.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

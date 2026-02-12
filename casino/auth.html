@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar | Registrar - Casino UMa</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .auth-box {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(8, 10, 26, 0.96);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+    .auth-page .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .auth-page .logo-icon {
+      width: 48px;
+      height: 48px;
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 0.7rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .auth-tab:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+    .auth-tab.active {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #1b122a;
+      border-color: transparent;
+    }
+    .auth-form-panel {
+      display: none;
+    }
+    .auth-form-panel.active {
+      display: block;
+    }
+    .auth-form-panel h2 {
+      margin: 0 0 1rem;
+      font-size: 1.4rem;
+    }
+    .auth-form-panel label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+      color: var(--muted);
+    }
+    .auth-form-panel input {
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(4, 4, 18, 0.9);
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      box-sizing: border-box;
+    }
+    .auth-form-panel input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .auth-form-panel .form-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .auth-form-panel .form-row label {
+      flex: 1;
+    }
+    .auth-form-panel .form-row input {
+      margin-bottom: 0;
+    }
+    .auth-error {
+      color: #f87171;
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+      min-height: 1.2rem;
+    }
+    .auth-success {
+      color: var(--accent-2);
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+    .auth-form-panel .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .auth-form-panel .checkbox-row input {
+      width: auto;
+      margin: 0;
+    }
+    .auth-form-panel .link-small {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: underline;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .auth-form-panel .link-small:hover {
+      color: var(--accent-2);
+    }
+    .auth-back {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+    .auth-back:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">Casino<span>UMa</span></span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html#home">Início</a>
+        <a href="index.html#games">Jogos</a>
+        <a href="index.html#promo">Promoções</a>
+        <a href="index.html#vip">Clube VIP</a>
+        <a href="index.html#footer">Suporte</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost">Voltar ao Casino</a>
+        <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-box">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">Casino<span>UMa</span></span>
+      </a>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Entrar</button>
+        <button class="auth-tab" data-auth-tab="register">Registrar</button>
+      </div>
+
+      <!-- Login -->
+      <form class="auth-form-panel active" id="loginForm">
+        <h2>Bem-vindo de volta</h2>
+        <p id="loginError" class="auth-error"></p>
+        <label>
+          E-mail
+          <input type="email" id="loginEmail" placeholder="seuemail@exemplo.com" required />
+        </label>
+        <label>
+          Senha
+          <input type="password" id="loginPassword" placeholder="Sua senha" required />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="loginRemember" />
+          <span>Lembrar-me</span>
+        </label>
+        <a href="#" class="link-small" id="forgotPassword">Esqueci minha senha</a>
+        <button type="submit" class="btn btn-primary full">Entrar</button>
+      </form>
+
+      <!-- Register -->
+      <form class="auth-form-panel" id="registerForm">
+        <h2>Crie sua conta</h2>
+        <p id="registerError" class="auth-error"></p>
+        <label>
+          Nome completo
+          <input type="text" id="registerName" placeholder="Como está no documento" required minlength="3" />
+        </label>
+        <label>
+          E-mail
+          <input type="email" id="registerEmail" placeholder="seuemail@exemplo.com" required />
+        </label>
+        <div class="form-row">
+          <label>
+            Senha
+            <input type="password" id="registerPassword" placeholder="Mín. 6 caracteres" required minlength="6" />
+          </label>
+          <label>
+            Confirmar senha
+            <input type="password" id="registerPasswordConfirm" placeholder="Repita a senha" required />
+          </label>
+        </div>
+        <label>
+          Data de nascimento
+          <input type="date" id="registerBirth" required />
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="registerTerms" required />
+          <span>Confirmo que tenho 18 anos ou mais e aceito os termos de uso.</span>
+        </label>
+        <button type="submit" class="btn btn-primary full">Registrar</button>
+      </form>
+
+      <a href="index.html" class="auth-back">← Voltar ao início</a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

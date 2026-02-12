@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Shows - Jogo | Casino UMa</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">Casino<span>UMa</span></span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html#home">Início</a>
+        <a href="index.html#games">Jogos</a>
+        <a href="index.html#promo">Promoções</a>
+        <a href="index.html#vip">Clube VIP</a>
+        <a href="index.html#footer">Suporte</a>
+      </nav>
+      <div class="header-actions">
+        <a href="auth.html" class="btn btn-outline">Entrar</a>
+        <a href="auth.html?tab=register" class="btn btn-primary">Registrar</a>
+        <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Game Shows - Roda de Multiplicadores</h2>
+        <p>Gire a roda e multiplique sua aposta. Saldo fictício.</p>
+      </div>
+
+      <div class="vip-grid">
+        <div class="vip-card">
+          <h3>Roda de Multiplicadores (Demo)</h3>
+          <div id="show-status" style="margin-bottom: 0.8rem; font-size: 0.9rem;">
+            Saldo: <strong id="show-balance">R$ 1.000</strong> | Aposta: <strong id="show-bet-label">R$ 20</strong>
+          </div>
+          <div style="margin-bottom: 0.8rem;">
+            <label style="font-size: 0.8rem; color: var(--muted);">Valor da aposta
+              <input id="show-bet" type="number" min="5" max="500" value="20" step="5"
+                style="width: 100%; margin-top: 0.25rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: rgba(4,4,18,0.9); color: #fff; padding: 0.35rem 0.55rem; font-size: 0.8rem;" />
+            </label>
+          </div>
+          <div id="show-wheel" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin-bottom: 0.8rem; font-size: 0.85rem;">
+            <div style="padding: 0.4rem 0.5rem; border-radius: 12px; background: rgba(0,0,0,0.45); text-align: center;">0x</div>
+            <div style="padding: 0.4rem 0.5rem; border-radius: 12px; background: rgba(0,0,0,0.45); text-align: center;">1x</div>
+            <div style="padding: 0.4rem 0.5rem; border-radius: 12px; background: rgba(0,0,0,0.45); text-align: center;">2x</div>
+            <div style="padding: 0.4rem 0.5rem; border-radius: 12px; background: rgba(0,0,0,0.45); text-align: center;">3x</div>
+            <div style="padding: 0.4rem 0.5rem; border-radius: 12px; background: rgba(0,0,0,0.45); text-align: center;">5x</div>
+            <div style="padding: 0.4rem 0.5rem; border-radius: 12px; background: rgba(0,0,0,0.45); text-align: center;">10x</div>
+          </div>
+          <div id="show-result" style="margin-bottom: 0.8rem; padding: 0.6rem 0.7rem; border-radius: 12px; background: rgba(0,0,0,0.45); font-size: 0.9rem;">Último multiplicador: <strong>-</strong></div>
+          <button class="btn btn-secondary full" id="show-spin">Girar roda</button>
+          <p id="show-message" style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted);"></p>
+          <a href="game-shows.html" class="btn btn-ghost full" style="margin-top: 0.6rem;">Voltar à página informativa</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo footer-logo"><span class="logo-icon">🎓</span><span class="logo-text">Casino<span>UMa</span></span></div>
+        <p class="footer-text">Projeto fictício da Universidade da Madeira. Jogue com responsabilidade.</p>
+      </div>
+      <div class="footer-column"><h4>Institucional</h4><a href="#">Sobre Nós</a><a href="#">Licenças</a><a href="#">Política de Privacidade</a><a href="#">Termos de Uso</a></div>
+      <div class="footer-column"><h4>Ajuda</h4><a href="#">Central de Suporte</a><a href="#">Perguntas Frequentes</a><a href="#">Contato</a><a href="#">Jogo Responsável</a></div>
+      <div class="footer-column"><h4>Formas de Pagamento</h4><div class="payments"><span>💳</span><span>🏦</span><span>💸</span><span>₿</span></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Casino UMa — Universidade da Madeira. Projeto académico fictício.</span></div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const balanceEl = document.getElementById("show-balance");
+      const betInput = document.getElementById("show-bet");
+      const betLabel = document.getElementById("show-bet-label");
+      const resultEl = document.getElementById("show-result");
+      const spinBtn = document.getElementById("show-spin");
+      const msgEl = document.getElementById("show-message");
+      if (!balanceEl || !betInput || !betLabel || !resultEl || !spinBtn || !msgEl) return;
+
+      let balance = 1000, spinning = false;
+      const multipliers = [0,0,0,1,1,2,2,3,3,5,10];
+
+      function formatBRL(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }); }
+      function updateUI() { balanceEl.textContent = formatBRL(balance); betLabel.textContent = formatBRL(Number(betInput.value) || 0); }
+
+      betInput.addEventListener("input", () => { if (Number(betInput.value) < 5) betInput.value = "5"; if (Number(betInput.value) > 500) betInput.value = "500"; updateUI(); });
+
+      spinBtn.addEventListener("click", () => {
+        if (spinning) return;
+        const bet = Number(betInput.value);
+        if (!bet || bet <= 0) { msgEl.textContent = "Defina um valor de aposta válido (mínimo R$ 5)."; return; }
+        if (bet > balance) { msgEl.textContent = "Saldo insuficiente para essa aposta."; return; }
+
+        spinning = true; spinBtn.disabled = true; spinBtn.textContent = "Girando..."; msgEl.textContent = "Rodada em andamento...";
+        balance -= bet; updateUI();
+
+        setTimeout(() => {
+          const multi = multipliers[Math.floor(Math.random() * multipliers.length)];
+          resultEl.innerHTML = 'Último multiplicador: <strong>' + multi + "x</strong>";
+          if (multi > 0) { balance += bet * multi; msgEl.textContent = "Multiplicador " + multi + "x! Você recebeu " + formatBRL(bet * multi) + "."; }
+          else msgEl.textContent = "Resultado 0x. Aposta perdida.";
+          updateUI(); spinning = false; spinBtn.disabled = false; spinBtn.textContent = "Girar roda";
+        }, 1100);
+      });
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

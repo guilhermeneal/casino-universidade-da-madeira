@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Fortune - Jogo | Casino UMa</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">Casino<span>UMa</span></span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="index.html#home">Início</a>
+        <a href="index.html#games">Jogos</a>
+        <a href="index.html#promo">Promoções</a>
+        <a href="index.html#vip">Clube VIP</a>
+        <a href="index.html#footer">Suporte</a>
+      </nav>
+      <div class="header-actions">
+        <a href="auth.html" class="btn btn-outline">Entrar</a>
+        <a href="auth.html?tab=register" class="btn btn-primary">Registrar</a>
+        <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Star Fortune - Jogo Demo</h2>
+        <p>Slot de alta volatilidade. Saldo fictício para demonstração.</p>
+      </div>
+
+      <div class="vip-grid">
+        <div class="vip-card">
+          <h3>Slot Star Fortune (Demo)</h3>
+          <div id="slot-status" style="margin-bottom: 0.8rem; font-size: 0.9rem;">
+            Saldo: <strong id="slot-balance">R$ 1.000</strong> | Aposta: <strong id="slot-bet-label">R$ 10</strong>
+          </div>
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.8rem; align-items: center;">
+            <label style="font-size: 0.8rem; color: var(--muted);">
+              Valor da aposta
+              <input id="slot-bet" type="number" min="1" max="500" value="10" step="1"
+                style="width: 100%; margin-top: 0.25rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: rgba(4,4,18,0.9); color: #fff; padding: 0.35rem 0.55rem; font-size: 0.8rem;" />
+            </label>
+          </div>
+          <div id="slot-reels" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 0.8rem;">
+            <div style="background: radial-gradient(circle at top, #ffb703, #ff006e); border-radius: 14px; padding: 0.8rem 0; text-align: center; font-size: 1.8rem;">⭐</div>
+            <div style="background: radial-gradient(circle at top, #00f5d4, #4361ee); border-radius: 14px; padding: 0.8rem 0; text-align: center; font-size: 1.8rem;">💎</div>
+            <div style="background: radial-gradient(circle at top, #ff006e, #8338ec); border-radius: 14px; padding: 0.8rem 0; text-align: center; font-size: 1.8rem;">🌙</div>
+          </div>
+          <button class="btn btn-primary full" id="slot-spin">Girar</button>
+          <p id="slot-message" style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted);"></p>
+          <a href="star-fortune.html" class="btn btn-ghost full" style="margin-top: 0.6rem;">Voltar à página informativa</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo footer-logo"><span class="logo-icon">🎓</span><span class="logo-text">Casino<span>UMa</span></span></div>
+        <p class="footer-text">Projeto fictício da Universidade da Madeira. Jogue com responsabilidade.</p>
+      </div>
+      <div class="footer-column"><h4>Institucional</h4><a href="#">Sobre Nós</a><a href="#">Licenças</a><a href="#">Política de Privacidade</a><a href="#">Termos de Uso</a></div>
+      <div class="footer-column"><h4>Ajuda</h4><a href="#">Central de Suporte</a><a href="#">Perguntas Frequentes</a><a href="#">Contato</a><a href="#">Jogo Responsável</a></div>
+      <div class="footer-column"><h4>Formas de Pagamento</h4><div class="payments"><span>💳</span><span>🏦</span><span>💸</span><span>₿</span></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Casino UMa — Universidade da Madeira. Projeto académico fictício.</span></div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const balanceEl = document.getElementById("slot-balance");
+      const betInput = document.getElementById("slot-bet");
+      const betLabel = document.getElementById("slot-bet-label");
+      const reelsEl = document.getElementById("slot-reels");
+      const spinBtn = document.getElementById("slot-spin");
+      const msgEl = document.getElementById("slot-message");
+      if (!balanceEl || !betInput || !betLabel || !reelsEl || !spinBtn || !msgEl) return;
+
+      const symbols = ["⭐", "💎", "🌙", "🪐", "☄️", "🔆"];
+      let balance = 1000;
+      let spinning = false;
+
+      function formatBRL(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }); }
+      function updateUI() { balanceEl.textContent = formatBRL(balance); betLabel.textContent = formatBRL(Number(betInput.value) || 0); }
+      function randomSymbol() { return symbols[Math.floor(Math.random() * symbols.length)]; }
+
+      betInput.addEventListener("input", () => { if (Number(betInput.value) < 1) betInput.value = "1"; if (Number(betInput.value) > 500) betInput.value = "500"; updateUI(); });
+
+      spinBtn.addEventListener("click", () => {
+        if (spinning) return;
+        const bet = Number(betInput.value);
+        if (!bet || bet <= 0) { msgEl.textContent = "Defina um valor de aposta válido."; return; }
+        if (bet > balance) { msgEl.textContent = "Saldo insuficiente para essa aposta."; return; }
+
+        spinning = true; spinBtn.disabled = true; spinBtn.textContent = "Girando..."; msgEl.textContent = "Boa sorte!";
+        balance -= bet; updateUI();
+        const cells = Array.from(reelsEl.children);
+        let ticks = 0;
+        const interval = setInterval(() => {
+          ticks++;
+          cells.forEach(c => c.textContent = randomSymbol());
+          if (ticks >= 12) {
+            clearInterval(interval);
+            const finalSymbols = cells.map(c => c.textContent);
+            const allEqual = finalSymbols.every(s => s === finalSymbols[0]);
+            if (allEqual) { balance += bet * 8; msgEl.textContent = `Jackpot! Você ganhou ${formatBRL(bet * 8)}.`; }
+            else msgEl.textContent = "Não foi dessa vez. Tente novamente!";
+            updateUI(); spinning = false; spinBtn.disabled = false; spinBtn.textContent = "Girar";
+          }
+        }, 90);
+      });
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
